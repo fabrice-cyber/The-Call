@@ -1,4 +1,6 @@
-# Church Web App
+# The Herald Watchmen · Abarinzi b'Ubutumwa
+
+*"I have set thee a watchman… hear the word at my mouth, and warn them from me." (Ezekiel 33:7)*
 
 A church website in **Kinyarwanda and English**: an online library (read and download), sermons (audio and YouTube video), and a private staff admin area.
 

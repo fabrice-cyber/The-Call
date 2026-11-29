@@ -10,6 +10,7 @@ export default function Footer({ locale, dict }) {
         <div className="footer-grid">
           <div>
             <h2>{site.name[locale]}</h2>
+            <p><em>“{site.tagline[locale]}”</em> ({locale === 'rw' ? 'Ezekiyeli' : 'Ezekiel'} 33:7)</p>
             <p>{site.address[locale]}</p>
           </div>
           <div>
