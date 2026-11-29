@@ -1,0 +1,39 @@
+import Link from 'next/link';
+import { site } from '@/lib/site';
+
+export default function Footer({ locale, dict }) {
+  const year = new Date().getFullYear();
+
+  return (
+    <footer className="site-footer">
+      <div className="container">
+        <div className="footer-grid">
+          <div>
+            <h2>{site.name[locale]}</h2>
+            <p>{site.address[locale]}</p>
+          </div>
+          <div>
+            <h2>{dict.footer.quickLinks}</h2>
+            <ul>
+              <li><Link href={`/${locale}/library`}>{dict.nav.library}</Link></li>
+              <li><Link href={`/${locale}/sermons`}>{dict.nav.sermons}</Link></li>
+              <li><Link href={`/${locale}/about`}>{dict.nav.about}</Link></li>
+              <li><Link href={`/${locale}/contact`}>{dict.nav.contact}</Link></li>
+            </ul>
+          </div>
+          <div>
+            <h2>{dict.nav.contact}</h2>
+            <ul>
+              <li><a href={`tel:${site.phone.replace(/\s/g, '')}`}>{site.phone}</a></li>
+              <li><a href={`mailto:${site.email}`}>{site.email}</a></li>
+            </ul>
+          </div>
+        </div>
+        <div className="footer-bottom">
+          © {year} {site.name[locale]}. {dict.footer.rights} ·{' '}
+          <Link href={`/${locale}/admin`} rel="nofollow">{dict.footer.staff}</Link>
+        </div>
+      </div>
+    </footer>
+  );
+}

@@ -1,0 +1,112 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+/// Language the book or sermon is in
+enum Language {
+  RW
+  EN
+}
+
+/// What a category groups
+enum CategoryType {
+  BOOK
+  SERMON
+}
+
+/// Which date fields books in a category use
+/// NONE       -> optional year only (Ellen G. White, other books)
+/// QUARTER    -> year + quarter (Sabbath School lessons)
+/// DATE_RANGE -> start and end date (Week of Prayer readings)
+enum DateMode {
+  NONE
+  QUARTER
+  DATE_RANGE
+}
+
+enum SermonType {
+  AUDIO
+  VIDEO
+}
+
+enum Role {
+  ADMIN
+  EDITOR
+}
+
+model User {
+  id           Int      @id @default(autoincrement())
+  email        String   @unique
+  name         String
+  passwordHash String
+  role         Role     @default(EDITOR)
+  createdAt    DateTime @default(now())
+}
+
+model Category {
+  id            Int          @id @default(autoincrement())
+  slug          String       @unique
+  nameRw        String
+  nameEn        String
+  descriptionRw String?
+  descriptionEn String?
+  type          CategoryType @default(BOOK)
+  dateMode      DateMode     @default(NONE)
+  sortOrder     Int          @default(0)
+  books         Book[]
+  sermons       Sermon[]
+  createdAt     DateTime     @default(now())
+}
+
+model Book {
+  id          Int       @id @default(autoincrement())
+  slug        String    @unique
+  title       String
+  author      String?
+  description String?   @db.Text
+  language    Language
+  categoryId  Int
+  category    Category  @relation(fields: [categoryId], references: [id], onDelete: Restrict)
+  year        Int?
+  quarter     Int?
+  startDate   DateTime?
+  endDate     DateTime?
+  filePath    String
+  fileSize    Int
+  coverPath   String?
+  views       Int       @default(0)
+  downloads   Int       @default(0)
+  published   Boolean   @default(true)
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+
+  @@index([categoryId, language])
+  @@index([year])
+}
+
+model Sermon {
+  id            Int        @id @default(autoincrement())
+  slug          String     @unique
+  title         String
+  speaker       String?
+  description   String?    @db.Text
+  language      Language
+  type          SermonType
+  categoryId    Int?
+  category      Category?  @relation(fields: [categoryId], references: [id], onDelete: SetNull)
+  youtubeId     String?
+  audioPath     String?
+  thumbnailPath String?
+  preachedAt    DateTime?
+  views         Int        @default(0)
+  published     Boolean    @default(true)
+  createdAt     DateTime   @default(now())
+  updatedAt     DateTime   @updatedAt
+
+  @@index([type, language])
+}
