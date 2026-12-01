@@ -59,10 +59,22 @@ router.post('/', requireAuth, requireAdmin, async (req, res) => {
 });
 
 router.put('/:id', requireAuth, requireAdmin, async (req, res) => {
+  const id = idParam(req);
   const data = categoryData(req.body);
   const slug = text(req.body.slug);
+
+  // Don't let a category that already holds books become a sermon category (or the reverse)
+  const existing = await prisma.category.findUnique({ where: { id } });
+  if (!existing) throw new HttpError(404, 'Category not found');
+  if (existing.type !== data.type) {
+    const used = existing.type === 'BOOK'
+      ? await prisma.book.count({ where: { categoryId: id } })
+      : await prisma.sermon.count({ where: { categoryId: id } });
+    if (used > 0) throw new HttpError(409, 'This category already has items, so its type cannot change.');
+  }
+
   const category = await prisma.category.update({
-    where: { id: idParam(req) },
+    where: { id },
     data: { ...data, ...(slug ? { slug: slugBase(slug) } : {}) },
   });
   res.json(category);

@@ -37,7 +37,9 @@ function fileFilter(req, file, cb) {
   const rule = RULES[file.fieldname];
   if (!rule) return cb(new HttpError(400, `Unexpected file field: ${file.fieldname}`));
   const ext = path.extname(file.originalname).toLowerCase();
-  if (!rule.exts.includes(ext) || !rule.mimes.includes(file.mimetype)) {
+  // Some Windows PCs and phones send audio as "application/octet-stream"; trust the extension then
+  const genericAudio = file.fieldname === 'audio' && file.mimetype === 'application/octet-stream';
+  if (!rule.exts.includes(ext) || !(rule.mimes.includes(file.mimetype) || genericAudio)) {
     return cb(new HttpError(400, `Wrong file type for "${file.fieldname}". Allowed: ${rule.exts.join(', ')}`));
   }
   cb(null, true);
