@@ -1,11 +1,12 @@
 // Church details shown across the site. Replace the placeholder values with your own.
 export const site = {
-  name: { rw: "Abarinzi b'Ubutumwa", en: 'The Herald Watchmen' },
-  // Ezekiel 33:7, shown under the name in the footer
+  name: { rw: 'The Remnant Missionaries', en: 'The Remnant Missionaries' },
+  // Revelation 12:17, shown under the name in the footer
   tagline: {
-    rw: 'Nakugize umurinzi… uzajya wumva ijambo riva mu kanwa kanjye, ubaburire.',
-    en: 'I have set thee a watchman… hear the word at my mouth, and warn them from me.',
+    rw: "…abo mu rubyaro rwe basigaye, bitondera amategeko y'Imana kandi bafite guhamya kwa Yesu.",
+    en: '…the remnant of her seed, which keep the commandments of God, and have the testimony of Jesus Christ.',
   },
+  taglineRef: { rw: 'Ibyahishuwe 12:17', en: 'Revelation 12:17' },
   address: { rw: 'Kigali, Rwanda', en: 'Kigali, Rwanda' },
   phone: '+250 700 000 000',
   email: 'info@example.org',

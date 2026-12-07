@@ -1,5 +1,5 @@
 {
-  "name": "herald-watchmen-api",
+  "name": "remnant-missionaries-api",
   "version": "1.0.0",
   "private": true,
   "type": "module",
@@ -12,6 +12,8 @@
     "db:studio": "prisma studio"
   },
   "dependencies": {
+    "@neon/config": "^1.14.18",
+    "@neon/env": "^2.1.21",
     "@prisma/client": "^6.0.0",
     "bcryptjs": "^2.4.3",
     "cors": "^2.8.5",

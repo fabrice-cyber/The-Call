@@ -32,6 +32,8 @@ export default async function HomePage({ params }) {
             <Link className="btn btn-light" href={`/${locale}/sermons`}>{dict.home.listenSermons}</Link>
           </div>
         </div>
+        {/* Decorative illustration: missionaries carrying the light across the hills at sunrise */}
+        <img className="hero-art" src="/images/hero-missionaries.svg" alt="" aria-hidden="true" />
       </section>
 
       {!categories && (

@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300">
+  <defs>
+    <radialGradient id="glow" cx="200" cy="120" r="170" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#f3c977" stop-opacity="0.7"/>
+      <stop offset="0.5" stop-color="#c8963e" stop-opacity="0.18"/>
+      <stop offset="1" stop-color="#c8963e" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <circle cx="200" cy="120" r="170" fill="url(#glow)"/>
+
+  <!-- rays of light -->
+  <g stroke="#c8963e" stroke-width="3" stroke-linecap="round">
+    <line x1="200" y1="88" x2="200" y2="18"/>
+    <line x1="176" y1="92" x2="138" y2="34" opacity="0.8"/>
+    <line x1="224" y1="92" x2="262" y2="34" opacity="0.8"/>
+    <line x1="156" y1="102" x2="88" y2="62" opacity="0.55"/>
+    <line x1="244" y1="102" x2="312" y2="62" opacity="0.55"/>
+    <line x1="142" y1="114" x2="58" y2="100" opacity="0.35"/>
+    <line x1="258" y1="114" x2="342" y2="100" opacity="0.35"/>
+  </g>
+
+  <!-- cover -->
+  <path fill="#1d3557"
+        d="M200 128 C160 108 96 106 38 122 L38 246 C96 230 160 232 200 254 C240 232 304 230 362 246 L362 122 C304 106 240 108 200 128 Z"/>
+
+  <!-- pages -->
+  <path fill="#fffdf7" stroke="#e3ded4" stroke-width="1.5"
+        d="M200 124 C162 104 104 102 50 116 L50 234 C104 220 162 222 200 242 Z"/>
+  <path fill="#fffdf7" stroke="#e3ded4" stroke-width="1.5"
+        d="M200 124 C238 104 296 102 350 116 L350 234 C296 220 238 222 200 242 Z"/>
+  <path d="M200 124 L200 242" stroke="#c9c2b3" stroke-width="2"/>
+
+  <!-- lines of text -->
+  <g fill="none" stroke="#cfc8b8" stroke-width="3" stroke-linecap="round">
+    <path d="M68 136 C110 126 150 126 184 138"/>
+    <path d="M68 152 C110 142 150 142 184 154"/>
+    <path d="M68 168 C110 158 150 158 184 170"/>
+    <path d="M68 184 C110 174 150 174 184 186"/>
+    <path d="M68 200 C110 190 150 190 184 202"/>
+    <path d="M68 216 C100 208 130 208 150 212"/>
+    <path d="M216 138 C250 126 290 126 332 136"/>
+    <path d="M216 154 C250 142 290 142 332 152"/>
+    <path d="M216 170 C250 158 290 158 332 168"/>
+    <path d="M216 186 C250 174 290 174 332 184"/>
+    <path d="M216 202 C250 190 290 190 332 200"/>
+    <path d="M250 212 C270 208 300 208 332 216"/>
+  </g>
+
+  <!-- ribbon bookmark -->
+  <path fill="#c8963e" d="M196 240 L196 286 L202 278 L208 286 L208 238 Z"/>
+</svg>

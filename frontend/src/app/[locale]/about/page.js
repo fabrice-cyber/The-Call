@@ -14,9 +14,13 @@ export default async function AboutPage({ params }) {
 
   return (
     <div className="container">
-      <header className="page-header">
-        <h1>{about.title}</h1>
-        <p className="lead muted">{about.intro}</p>
+      <header className="page-header page-header-art">
+        <div>
+          <h1>{about.title}</h1>
+          <p className="lead muted">{about.intro}</p>
+        </div>
+        {/* Decorative illustration: an open Bible giving light (Psalm 119:105) */}
+        <img src="/images/about-bible.svg" alt="" aria-hidden="true" width="400" height="300" />
       </header>
 
       <section className="panel" aria-labelledby="who">

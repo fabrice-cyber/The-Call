@@ -9,8 +9,12 @@ export default function Footer({ locale, dict }) {
       <div className="container">
         <div className="footer-grid">
           <div>
+            <picture>
+              <source srcSet="/images/logo.webp" type="image/webp" />
+              <img src="/images/logo.png" alt="" className="footer-logo" width="600" height="399" loading="lazy" />
+            </picture>
             <h2>{site.name[locale]}</h2>
-            <p><em>“{site.tagline[locale]}”</em> ({locale === 'rw' ? 'Ezekiyeli' : 'Ezekiel'} 33:7)</p>
+            <p><em>“{site.tagline[locale]}”</em> ({site.taglineRef[locale]})</p>
             <p>{site.address[locale]}</p>
           </div>
           <div>

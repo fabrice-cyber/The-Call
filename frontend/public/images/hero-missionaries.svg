@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1440 260" preserveAspectRatio="xMidYMax slice">
+  <defs>
+    <radialGradient id="sun" cx="1250" cy="205" r="320" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#f3c977" stop-opacity="0.85"/>
+      <stop offset="0.35" stop-color="#c8963e" stop-opacity="0.35"/>
+      <stop offset="1" stop-color="#c8963e" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="lamp" cx="0" cy="0" r="1">
+      <stop offset="0" stop-color="#fbe3a6" stop-opacity="0.95"/>
+      <stop offset="1" stop-color="#f3c977" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="far" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#3a5d8c"/>
+      <stop offset="1" stop-color="#2a4a75"/>
+    </linearGradient>
+
+    <!-- a walking figure, feet at 0,0, facing right -->
+    <g id="walker">
+      <circle cx="3" cy="-35" r="4.6"/>
+      <path d="M-4 -29 Q3 -32 9 -29 L11 -11 L-6 -11 Z"/>
+      <path d="M-3 -12 L-9 0 L-5.5 0 L1 -11 Z"/>
+      <path d="M4 -12 L10 0 L13.5 0 L8 -12 Z"/>
+      <rect x="-10" y="-28" width="7" height="12" rx="2"/>
+    </g>
+  </defs>
+
+  <!-- dawn glow -->
+  <rect width="1440" height="260" fill="url(#sun)"/>
+  <circle cx="1250" cy="200" r="44" fill="#f6d48d" opacity="0.9"/>
+
+  <!-- stars -->
+  <g fill="#fff">
+    <circle cx="90" cy="40" r="1.6" opacity="0.8"/>
+    <circle cx="210" cy="85" r="1.2" opacity="0.6"/>
+    <circle cx="330" cy="30" r="1.8" opacity="0.9"/>
+    <circle cx="470" cy="70" r="1.1" opacity="0.5"/>
+    <circle cx="610" cy="22" r="1.4" opacity="0.7"/>
+    <circle cx="760" cy="60" r="1.2" opacity="0.5"/>
+    <circle cx="160" cy="130" r="1" opacity="0.4"/>
+    <circle cx="400" cy="120" r="1.3" opacity="0.5"/>
+    <circle cx="880" cy="35" r="1.2" opacity="0.5"/>
+  </g>
+
+  <!-- far hills -->
+  <path fill="url(#far)"
+        d="M0 190 C120 150 240 140 380 165 C520 190 640 150 780 145 C920 140 1010 170 1150 166 C1280 162 1360 140 1440 150 L1440 260 L0 260 Z"/>
+
+  <!-- distant village waiting for the message -->
+  <g fill="#22406a">
+    <rect x="1330" y="140" width="16" height="12"/><polygon points="1327,141 1338,131 1349,141"/>
+    <rect x="1356" y="136" width="18" height="14"/><polygon points="1353,137 1365,126 1377,137"/>
+    <rect x="1385" y="141" width="14" height="11"/><polygon points="1382,142 1392,133 1402,142"/>
+  </g>
+  <g fill="#f3c977">
+    <rect x="1336" y="144" width="4" height="4"/>
+    <rect x="1363" y="141" width="4" height="5"/>
+    <rect x="1390" y="145" width="4" height="4"/>
+  </g>
+
+  <!-- middle hill the missionaries cross -->
+  <path fill="#1d3557"
+        d="M0 220 C160 195 300 200 450 215 C600 230 760 210 880 202 C960 196 1000 180 1060 177 C1120 174 1170 182 1230 198 C1300 214 1390 210 1440 205 L1440 260 L0 260 Z"/>
+
+  <!-- the trail of light they leave behind -->
+  <path d="M860 204 C930 198 980 184 1030 180" fill="none" stroke="#f3c977" stroke-width="2.5"
+        stroke-linecap="round" stroke-dasharray="2 9" opacity="0.7"/>
+
+  <!-- missionaries -->
+  <g fill="#0f1f35">
+    <use xlink:href="#walker" href="#walker" transform="translate(1040 179) scale(0.9)"/>
+    <use xlink:href="#walker" href="#walker" transform="translate(1078 177) scale(1)"/>
+    <use xlink:href="#walker" href="#walker" transform="translate(1120 176) scale(1.05)"/>
+    <!-- leader's raised arm with lantern -->
+    <path d="M1127 148 L1139 133 L1142 135.5 L1130 151 Z"/>
+    <!-- Bible in the middle walker's hands -->
+    <rect x="1084" y="157" width="8" height="10" rx="1"/>
+  </g>
+  <circle cx="1142" cy="127" r="34" fill="#f3c977" opacity="0.15"/>
+  <circle cx="1142" cy="127" r="22" fill="#f3c977" opacity="0.25"/>
+  <rect x="1138" y="122" width="8" height="10" rx="2" fill="#fbe3a6"/>
+  <rect x="1137" y="120" width="10" height="2.5" rx="1" fill="#0f1f35"/>
+  <rect x="1137" y="131.5" width="10" height="2.5" rx="1" fill="#0f1f35"/>
+
+  <!-- front hill fades into the page background -->
+  <path fill="#faf8f4"
+        d="M0 240 C200 228 380 236 560 244 C760 252 940 236 1120 234 C1260 232 1360 240 1440 236 L1440 260 L0 260 Z"/>
+</svg>

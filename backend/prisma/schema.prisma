@@ -3,8 +3,11 @@ generator client {
 }
 
 datasource db {
-  provider = "postgresql"
-  url      = env("DATABASE_URL")
+  provider  = "postgresql"
+  /// Neon pooled connection (host ends in -pooler): used by the app at runtime
+  url       = env("DATABASE_URL")
+  /// Neon direct connection: used by Prisma Migrate (migrate dev/deploy, studio)
+  directUrl = env("DATABASE_URL_UNPOOLED")
 }
 
 /// Language the book or sermon is in

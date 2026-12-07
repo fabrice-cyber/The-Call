@@ -15,8 +15,10 @@ export default function Header({ locale, dict }) {
     <header className="site-header">
       <div className="container header-inner">
         <Link href={`/${locale}`} className="brand">
-          <span className="brand-mark" aria-hidden="true">✝</span>
-          <span>{site.name[locale]}</span>
+          <picture>
+            <source srcSet="/images/logo.webp" type="image/webp" />
+            <img src="/images/logo.png" alt={site.name[locale]} className="brand-logo" width="600" height="399" />
+          </picture>
         </Link>
         <Navigation
           links={links}
