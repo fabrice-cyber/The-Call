@@ -231,7 +231,10 @@ export default function SermonsManager({ startNew = false }) {
                     </td>
                     <td>
                       <div className="row-actions">
-                        <a className="btn btn-outline btn-sm" href={`/${locale}/sermons/${s.slug}`} target="_blank" rel="noopener">{dict.view}</a>
+                        {/* Drafts are not public yet, so "View" would show "not found" */}
+                        {s.published && (
+                          <a className="btn btn-outline btn-sm" href={`/${locale}/sermons/${s.slug}`} target="_blank" rel="noopener">{dict.view}</a>
+                        )}
                         <button type="button" className="btn btn-outline btn-sm" onClick={() => open(s)}>{dict.edit}</button>
                         <button type="button" className="btn btn-danger btn-sm" onClick={() => onDelete(s)}>{dict.delete}</button>
                       </div>

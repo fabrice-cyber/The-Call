@@ -1,6 +1,6 @@
 import { Router } from 'express';
 import { prisma } from '../lib/prisma.js';
-import { requireAdmin, requireAuth } from '../middleware/auth.js';
+import { optionalAuth, requireAdmin, requireAuth } from '../middleware/auth.js';
 import { HttpError, idParam, slugBase, text, toInt } from '../lib/utils.js';
 
 const router = Router();
@@ -35,11 +35,14 @@ function categoryData(body = {}) {
   };
 }
 
-router.get('/', async (req, res) => {
+// Staff asking with ?all=1 get counts that include drafts (the admin table needs them)
+const withAllCounts = { _count: { select: { books: true, sermons: true } } };
+
+router.get('/', optionalAuth, async (req, res) => {
   const where = TYPES.includes(req.query.type) ? { type: req.query.type } : {};
   const categories = await prisma.category.findMany({
     where,
-    include: withCounts,
+    include: req.user && req.query.all === '1' ? withAllCounts : withCounts,
     orderBy: [{ sortOrder: 'asc' }, { nameEn: 'asc' }],
   });
   res.json(categories);

@@ -4,6 +4,12 @@ const API_URL = process.env.API_URL || 'http://localhost:4000';
 const nextConfig = {
   poweredByHeader: false,
 
+  // Uploads (book PDFs, sermon audio) pass through the /api proxy below.
+  // Next.js cuts proxied request bodies at 10 MB by default; match the API's MAX_UPLOAD_MB (300).
+  experimental: {
+    middlewareClientMaxBodySize: '300mb',
+  },
+
   // The site and the API look like one address to the browser.
   // This lets the PDF reader show files from the API without cross-site blocking.
   async rewrites() {

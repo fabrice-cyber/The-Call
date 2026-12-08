@@ -244,7 +244,10 @@ export default function BooksManager({ startNew = false }) {
                     </td>
                     <td>
                       <div className="row-actions">
-                        <a className="btn btn-outline btn-sm" href={`/${locale}/library/${b.slug}`} target="_blank" rel="noopener">{dict.view}</a>
+                        {/* Drafts are not public yet, so "View" would show "not found" */}
+                        {b.published && (
+                          <a className="btn btn-outline btn-sm" href={`/${locale}/library/${b.slug}`} target="_blank" rel="noopener">{dict.view}</a>
+                        )}
                         <button type="button" className="btn btn-outline btn-sm" onClick={() => open(b)}>{dict.edit}</button>
                         <button type="button" className="btn btn-danger btn-sm" onClick={() => onDelete(b)}>{dict.delete}</button>
                       </div>

@@ -6,8 +6,17 @@ import { requireAuth, signToken } from '../middleware/auth.js';
 
 const router = Router();
 
-// Slows down password guessing: 10 attempts per 15 minutes per IP
-const loginLimiter = rateLimit({ windowMs: 15 * 60 * 1000, limit: 10, standardHeaders: true, legacyHeaders: false });
+// Slows down password guessing: 10 failed attempts per 15 minutes per IP.
+// Successful logins don't count, so staff are never locked out by logging in normally.
+// The message is JSON so the login form can show it.
+const loginLimiter = rateLimit({
+  windowMs: 15 * 60 * 1000,
+  limit: 10,
+  skipSuccessfulRequests: true,
+  standardHeaders: true,
+  legacyHeaders: false,
+  message: { error: 'Too many failed login attempts. Please wait 15 minutes and try again.' },
+});
 
 const publicUser = (u) => ({ id: u.id, name: u.name, email: u.email, role: u.role });
 

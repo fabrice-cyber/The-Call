@@ -16,7 +16,7 @@ export default function CategoriesManager({ startNew = false }) {
 
   const load = useCallback(async () => {
     try {
-      setItems(await api('/api/categories'));
+      setItems(await api('/api/categories?all=1'));
     } catch (err) {
       setError(err.message);
     }
