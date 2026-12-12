@@ -23,7 +23,7 @@ export default async function HomePage({ params }) {
 
   return (
     <>
-      <section className="hero">
+      <section className="hero hero-photo" aria-label={dict.home.heroTitle}>
         <div className="container hero-inner">
           <h1>{dict.home.heroTitle}</h1>
           <p className="lead">{dict.home.heroText}</p>
@@ -31,9 +31,8 @@ export default async function HomePage({ params }) {
             <Link className="btn btn-gold" href={`/${locale}/library`}>{dict.home.browseLibrary}</Link>
             <Link className="btn btn-light" href={`/${locale}/sermons`}>{dict.home.listenSermons}</Link>
           </div>
+          <p className="banner-credit">{dict.home.photoCredit}</p>
         </div>
-        {/* Decorative illustration: missionaries carrying the light across the hills at sunrise */}
-        <img className="hero-art" src="/images/hero-missionaries.svg" alt="" aria-hidden="true" />
       </section>
 
       {!categories && (

@@ -4,6 +4,9 @@ const API_URL = process.env.API_URL || 'http://localhost:4000';
 const nextConfig = {
   poweredByHeader: false,
 
+  // Lets the dev server accept requests forwarded by GitHub Codespaces.
+  allowedDevOrigins: ['127.0.0.1', '*.app.github.dev'],
+
   // Uploads (book PDFs, sermon audio) pass through the /api proxy below.
   // Next.js cuts proxied request bodies at 10 MB by default; match the API's MAX_UPLOAD_MB (300).
   experimental: {

@@ -334,30 +334,71 @@ a:hover {
   padding-block: 2.5rem 1rem;
 }
 
-/* Illustrations */
-.hero-art {
-  width: 100%;
-  height: clamp(110px, 18vw, 260px);
-  object-fit: cover;
-  object-position: 76% bottom; /* keeps the missionaries in view on phones */
+/* ---------- Photo backgrounds ---------- */
+/* Each photo sits under a dark blue layer so white text stays readable. */
+.hero-photo,
+.page-banner,
+.photo-band {
+  color: #fff;
+  background-color: var(--navy-dark);
+  background-image:
+    linear-gradient(135deg, rgb(11 27 51 / 0.9), rgb(20 44 80 / 0.74)),
+    var(--banner-image);
+  background-position: center, var(--banner-position, center);
+  background-size: cover;
+  background-repeat: no-repeat;
 }
 
-.page-header-art {
+.hero-photo {
+  --banner-image: url('/images/history/gc-1926-delegates.webp');
+  --banner-position: center 30%;
+}
+
+.hero-photo .hero-inner {
+  padding-block: clamp(4rem, 11vw, 7.5rem) clamp(1.5rem, 4vw, 2.5rem);
+}
+
+.page-banner {
+  margin-bottom: 1.5rem;
+}
+
+.page-banner-inner {
+  padding-block: clamp(3rem, 8vw, 5.5rem) 1.25rem;
+}
+
+.page-banner h1 {
+  color: #fff;
+}
+
+.page-banner .lead {
+  max-width: 62ch;
+  color: #dbe4ef;
+}
+
+.banner-credit {
+  margin: clamp(1.5rem, 5vw, 3rem) 0 0;
+  font-size: 0.8rem;
+  color: rgb(255 255 255 / 0.72);
+}
+
+.photo-band {
+  margin-bottom: 1.5rem;
+  padding-block: clamp(2.5rem, 7vw, 4.5rem) 1.25rem;
+}
+
+.photo-band .verse {
+  color: #fff;
+  background: rgb(255 255 255 / 0.08);
+  backdrop-filter: blur(2px);
+}
+
+.photo-band .verse cite {
+  color: #dbe4ef;
+}
+
+.about-quotes {
   display: grid;
-  gap: 1.5rem;
-  align-items: center;
-}
-
-.page-header-art img {
-  width: min(100%, 320px);
-  height: auto;
-  justify-self: center;
-}
-
-@media (min-width: 720px) {
-  .page-header-art {
-    grid-template-columns: 1fr 320px;
-  }
+  gap: 1rem;
 }
 
 .section-head {

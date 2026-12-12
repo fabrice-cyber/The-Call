@@ -4,6 +4,7 @@ import { getDictionary } from '@/i18n/dictionaries';
 import { apiGet, qs } from '@/lib/api';
 import { categoryName, param, t } from '@/lib/format';
 import BookCard from '@/components/BookCard';
+import PageBanner from '@/components/PageBanner';
 import Pagination from '@/components/Pagination';
 
 export async function generateMetadata({ params }) {
@@ -34,13 +35,15 @@ export default async function LibraryPage({ params, searchParams }) {
   const current = categories?.find((c) => c.slug === filters.category);
 
   return (
+    <>
+    <PageBanner image="pacific-press-1886" position="center 30%" credit={dict.library.photoCaption}>
+      <h1>{current ? categoryName(current, locale) : dict.library.title}</h1>
+      <p className="lead">
+        {(current && (locale === 'rw' ? current.descriptionRw : current.descriptionEn)) || dict.library.intro}
+      </p>
+    </PageBanner>
+
     <div className="container">
-      <header className="page-header">
-        <h1>{current ? categoryName(current, locale) : dict.library.title}</h1>
-        <p className="lead muted">
-          {(current && (locale === 'rw' ? current.descriptionRw : current.descriptionEn)) || dict.library.intro}
-        </p>
-      </header>
 
       {categories?.length > 0 && (
         <nav aria-label={dict.common.category}>
@@ -123,5 +126,6 @@ export default async function LibraryPage({ params, searchParams }) {
       )}
       <div className="section" />
     </div>
+    </>
   );
 }

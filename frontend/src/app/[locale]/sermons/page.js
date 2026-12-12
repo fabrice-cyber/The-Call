@@ -4,6 +4,7 @@ import { getDictionary } from '@/i18n/dictionaries';
 import { apiGet, qs } from '@/lib/api';
 import { categoryName, param, t } from '@/lib/format';
 import SermonCard from '@/components/SermonCard';
+import PageBanner from '@/components/PageBanner';
 import Pagination from '@/components/Pagination';
 
 export async function generateMetadata({ params }) {
@@ -38,11 +39,13 @@ export default async function SermonsPage({ params, searchParams }) {
   ];
 
   return (
+    <>
+    <PageBanner image="conference-session" position="center 45%">
+      <h1>{dict.sermons.title}</h1>
+      <p className="lead">{dict.sermons.intro}</p>
+    </PageBanner>
+
     <div className="container">
-      <header className="page-header">
-        <h1>{dict.sermons.title}</h1>
-        <p className="lead muted">{dict.sermons.intro}</p>
-      </header>
 
       <nav aria-label={dict.sermons.title}>
         <ul className="chips">
@@ -107,5 +110,6 @@ export default async function SermonsPage({ params, searchParams }) {
       )}
       <div className="section" />
     </div>
+    </>
   );
 }

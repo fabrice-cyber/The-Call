@@ -42,13 +42,14 @@
     "latestSermons": "Latest sermons",
     "itemsCount": "{count} item(s)",
     "verse": "Thy word is a lamp unto my feet, and a light unto my path.",
-    "verseRef": "Psalm 119:105 (KJV)"
+    "verseRef": "Psalm 119:105 (KJV)",
+    "photoCredit": "Photo: delegates and visitors to the General Conference Session, Milwaukee, Wisconsin, 1926."
   },
   "about": {
     "title": "About us",
-    "intro": "We are a community of believers who love God's Word and want to share it with everyone.",
+    "intro": "This media platform is a voluntary initiative led by young people who are committed to preaching the everlasting Gospel and spreading the reformed Advent message throughout the world.",
     "whoTitle": "Who we are",
-    "who": "Write a short history of your church here: when it started, where you meet and the ministries you run.",
+    "who": "We dedicate our time, talents, and efforts to sharing the Good News through sermons, gospel songs, the writings of Ellen G. White, the books of Adventist pioneers, and other spiritually enriching resources.",
     "believeTitle": "What we believe",
     "beliefs": [
       "The Holy Bible is the Word of God and our rule of faith and life.",
@@ -58,9 +59,23 @@
       "Our bodies are temples of the Holy Spirit, so we care for our health."
     ],
     "missionTitle": "Our mission",
-    "mission": "To share the everlasting gospel (Revelation 14:6-12) and help everyone grow in faith through study, prayer and service.",
+    "mission": "Our mission is to proclaim **Christ Our Righteousness, Present Truth, and the Three Angels’ Messages**, while faithfully preparing people for the Second Coming of Jesus Christ through revival and reformation.",
     "staffTitle": "Our ministry team",
-    "staff": "Names and photos of the pastors, elders and staff will appear here."
+    "staff": "Names and photos of the pastors, elders and staff will appear here.",
+    "historyCaption": "Photo: Black delegates and visitors to the General Conference Session held in Milwaukee, Wisconsin, 1926.",
+    "visionTitle": "Our vision",
+    "vision": "**Our vision is to make this platform international**, reaching people from every nation who are searching for truth and salvation in Jesus Christ.",
+    "invite": "We warmly invite believers, missionaries, volunteers, and everyone who shares this burden to unite with us in this great mission.",
+    "quotes": [
+      {
+        "text": "Let me tell you that the Lord will work in this last work in a manner very much out of the common order of things, and in a way that will be contrary to any human planning.",
+        "cite": "Testimonies to Ministers and Gospel Workers, p. 300"
+      },
+      {
+        "text": "Let us, then, cheerfully suffer something for Jesus’ sake, crucify self daily, be a partaker of Christ’s sufferings here, that we may be made partakers with him of his glory, and be crowned with glory, honor, immortality and eternal life.",
+        "cite": "Review and Herald, February 17, 1853, paragraph 13"
+      }
+    ]
   },
   "library": {
     "title": "Library",
@@ -70,7 +85,8 @@
     "allCategories": "All categories",
     "allLanguages": "All languages",
     "allYears": "All years",
-    "allQuarters": "All quarters"
+    "allQuarters": "All quarters",
+    "photoCaption": "Photo: Pacific Press employees, 1886."
   },
   "book": {
     "read": "Read online",

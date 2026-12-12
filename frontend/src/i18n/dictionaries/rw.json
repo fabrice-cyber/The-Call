@@ -42,13 +42,14 @@
     "latestSermons": "Ibibwirizwa bishya",
     "itemsCount": "Ibintu {count}",
     "verse": "Ijambo ryawe ni itabaza ry'ibirenge byanjye, kandi ni umucyo umurikira inzira yanjye.",
-    "verseRef": "Zaburi 119:105"
+    "verseRef": "Zaburi 119:105",
+    "photoCredit": "Ifoto: intumwa n'abashyitsi bitabiriye Inama Nkuru (General Conference) i Milwaukee, Wisconsin, mu 1926."
   },
   "about": {
     "title": "Abo turi bo",
-    "intro": "Turi umuryango w'abizera bakunda Ijambo ry'Imana kandi bifuza kurisangiza abantu bose.",
+    "intro": "Uru rubuga rw'itangazamakuru ni igikorwa cy'ubushake kiyobowe n'urubyiruko rwiyemeje kubwiriza Ubutumwa Bwiza bw'iteka no gukwirakwiza ubutumwa bw'Abadiventisiti b'Ivugurura ku isi hose.",
     "whoTitle": "Abo turi bo",
-    "who": "Andika hano amateka magufi y'itorero ryanyu: igihe ryatangiriye, aho muteranira n'imirimo mukora.",
+    "who": "Twitangira igihe cyacu, impano zacu n'imbaraga zacu mu gusakaza Ubutumwa Bwiza binyuze mu bibwirizwa, indirimbo z'Ubutumwa Bwiza, inyandiko za Ellen G. White, ibitabo by'abapayiniya b'Abadiventisiti n'ibindi bikomeza ubugingo bw'umwuka.",
     "believeTitle": "Ibyo twizera",
     "beliefs": [
       "Bibiliya Yera ni Ijambo ry'Imana kandi ni yo ngenderwaho y'ukwizera n'imibereho yacu.",
@@ -58,9 +59,23 @@
       "Imibiri yacu ni insengero z'Umwuka Wera, bityo twita ku buzima bwacu."
     ],
     "missionTitle": "Inshingano yacu",
-    "mission": "Kwamamaza ubutumwa bwiza buhoraho (Ibyahishuwe 14:6-12) no gufasha buri wese gukura mu kwizera binyuze mu kwiga, gusenga no gukorera abandi.",
+    "mission": "Inshingano yacu ni ukwamamaza **Kristo Gukiranuka Kwacu, Ukuri kw'Iki Gihe n'Ubutumwa bw'Abamarayika Batatu**, ari na ko dutegura abantu mu budahemuka ngo bazakire Yesu Kristo ubwo azagaruka ubwa kabiri, binyuze mu bubyutse n'ivugurura.",
     "staffTitle": "Abakozi b'itorero",
-    "staff": "Amazina n'amafoto y'abapasitori, abakuru b'itorero n'abakozi bizagaragara hano."
+    "staff": "Amazina n'amafoto y'abapasitori, abakuru b'itorero n'abakozi bizagaragara hano.",
+    "historyCaption": "Ifoto: intumwa n'abashyitsi b'abirabura bitabiriye Inama Nkuru (General Conference) yabereye i Milwaukee, Wisconsin, mu 1926.",
+    "visionTitle": "Icyerekezo cyacu",
+    "vision": "**Icyerekezo cyacu ni uko uru rubuga ruba mpuzamahanga**, rukagera ku bantu bo mu mahanga yose bashaka ukuri n'agakiza muri Yesu Kristo.",
+    "invite": "Turahamagarira tubikuye ku mutima abizera, abamisiyoneri, abakorerabushake n'undi wese ufite uyu mutwaro, kwifatanya natwe muri uyu murimo ukomeye.",
+    "quotes": [
+      {
+        "text": "Reka mbabwire ko Uwiteka azakora muri uyu murimo wa nyuma mu buryo butamenyerewe na busa, kandi mu buryo buzaba buhabanye n'imigambi yose y'abantu.",
+        "cite": "Testimonies to Ministers and Gospel Workers, p. 300"
+      },
+      {
+        "text": "Nuko rero, twemere tunezerewe kubabazwa ku bwa Yesu, tubambe kamere yacu buri munsi, dusangire na Kristo imibabaro ye hano, kugira ngo tuzasangire na we ubwiza bwe, kandi twambikwe ikamba ry'ubwiza, icyubahiro, kudapfa n'ubugingo buhoraho.",
+        "cite": "Review and Herald, 17 Gashyantare 1853, igika cya 13"
+      }
+    ]
   },
   "library": {
     "title": "Isomero",
@@ -70,7 +85,8 @@
     "allCategories": "Ibyiciro byose",
     "allLanguages": "Indimi zose",
     "allYears": "Imyaka yose",
-    "allQuarters": "Ibihembwe byose"
+    "allQuarters": "Ibihembwe byose",
+    "photoCaption": "Ifoto: abakozi ba Pacific Press, mu 1886."
   },
   "book": {
     "read": "Soma",
