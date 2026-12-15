@@ -2140,6 +2140,33 @@ audio {
   font-size: 1.05rem;
 }
 
+/* Ministry team: photo with the name under it */
+.team-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+  margin: 1rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.team-list li {
+  width: min(100%, 240px);
+}
+
+.team-list img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius);
+}
+
+.team-name {
+  margin: 0.75rem 0 0;
+  font-weight: 700;
+  color: var(--navy);
+}
+
 /* Numbered beliefs */
 .belief-list {
   display: grid;

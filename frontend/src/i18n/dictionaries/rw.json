@@ -71,7 +71,10 @@
     "missionTitle": "Inshingano yacu",
     "mission": "Inshingano yacu ni ukwamamaza **Kristo Gukiranuka Kwacu, Ukuri kw'Iki Gihe n'Ubutumwa bw'Abamarayika Batatu**, ari na ko dutegura abantu mu budahemuka ngo bazakire Yesu Kristo ubwo azagaruka ubwa kabiri, binyuze mu bubyutse n'ivugurura.",
     "staffTitle": "Abakozi b'itorero",
-    "staff": "Amazina n'amafoto y'abapasitori, abakuru b'itorero n'abakozi bizagaragara hano.",
+    "team": [
+      { "name": "ISHIMWE Fabrice", "photo": "/images/team/ishimwe-fabrice.webp" },
+      { "name": "Mugisha Josue", "photo": "/images/team/mugisha-josue.webp" }
+    ],
     "historyCaption": "Ifoto: intumwa n'abashyitsi b'abirabura bitabiriye Inama Nkuru (General Conference) yabereye i Milwaukee, Wisconsin, mu 1926.",
     "visionTitle": "Icyerekezo cyacu",
     "vision": "**Icyerekezo cyacu ni uko uru rubuga ruba mpuzamahanga**, rukagera ku bantu bo mu mahanga yose bashaka ukuri n'agakiza muri Yesu Kristo.",

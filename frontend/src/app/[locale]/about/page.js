@@ -83,7 +83,14 @@ export default async function AboutPage({ params }) {
 
         <section className="panel" aria-labelledby="staff" data-reveal>
           <h2 id="staff">{about.staffTitle}</h2>
-          <p className="muted">{about.staff}</p>
+          <ul className="team-list" role="list">
+            {about.team.map((person) => (
+              <li key={person.name}>
+                <img src={person.photo} alt={person.name} width="640" height="800" loading="lazy" />
+                <p className="team-name">{person.name}</p>
+              </li>
+            ))}
+          </ul>
         </section>
       </div>
     </>

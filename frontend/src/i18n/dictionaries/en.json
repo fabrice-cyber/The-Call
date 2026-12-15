@@ -71,7 +71,10 @@
     "missionTitle": "Our mission",
     "mission": "Our mission is to proclaim **Christ Our Righteousness, Present Truth, and the Three Angels’ Messages**, while faithfully preparing people for the Second Coming of Jesus Christ through revival and reformation.",
     "staffTitle": "Our ministry team",
-    "staff": "Names and photos of the pastors, elders and staff will appear here.",
+    "team": [
+      { "name": "ISHIMWE Fabrice", "photo": "/images/team/ishimwe-fabrice.webp" },
+      { "name": "Mugisha Josue", "photo": "/images/team/mugisha-josue.webp" }
+    ],
     "historyCaption": "Photo: Black delegates and visitors to the General Conference Session held in Milwaukee, Wisconsin, 1926.",
     "visionTitle": "Our vision",
     "vision": "**Our vision is to make this platform international**, reaching people from every nation who are searching for truth and salvation in Jesus Christ.",
