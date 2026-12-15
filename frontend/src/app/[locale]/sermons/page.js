@@ -42,7 +42,7 @@ export default async function SermonsPage({ params, searchParams }) {
 
   return (
     <>
-    <PageBanner image="conference-session" position="center 45%">
+    <PageBanner image="history/conference-session" position="center 45%">
       <h1>{dict.sermons.title}</h1>
       <p className="lead">{dict.sermons.intro}</p>
     </PageBanner>

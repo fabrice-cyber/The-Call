@@ -22,7 +22,7 @@ export default async function AboutPage({ params }) {
 
   return (
     <>
-      <PageBanner image="early-believers" position="center 35%">
+      <PageBanner image="history/early-believers" position="center 35%">
         <h1>{about.title}</h1>
         <p className="lead">{about.intro}</p>
       </PageBanner>

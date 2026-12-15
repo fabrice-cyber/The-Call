@@ -148,11 +148,16 @@ export default async function HomePage({ params }) {
         </section>
       )}
 
-      <section className="container section">
-        <blockquote className="verse" data-reveal>
-          <p style={{ margin: 0 }}>“{dict.home.verse}”</p>
-          <cite>{dict.home.verseRef}</cite>
-        </blockquote>
+      <section
+        className="photo-band verse-band"
+        style={{ '--banner-image': 'url(/images/photos/open-book.webp)', '--banner-position': 'center 75%' }}
+      >
+        <div className="container">
+          <blockquote className="verse" data-reveal>
+            <p style={{ margin: 0 }}>“{dict.home.verse}”</p>
+            <cite>{dict.home.verseRef}</cite>
+          </blockquote>
+        </div>
       </section>
     </>
   );

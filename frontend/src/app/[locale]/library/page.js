@@ -38,7 +38,7 @@ export default async function LibraryPage({ params, searchParams }) {
 
   return (
     <>
-    <PageBanner image="pacific-press-1886" position="center 30%" credit={dict.library.photoCaption}>
+    <PageBanner image="photos/library-shelves" position="center 50%">
       <h1>{current ? categoryName(current, locale) : dict.library.title}</h1>
       <p className="lead">
         {(current && (locale === 'rw' ? current.descriptionRw : current.descriptionEn)) || dict.library.intro}
