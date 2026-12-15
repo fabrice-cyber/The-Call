@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { alternates, locales } from '@/i18n/config';
+import { alternates } from '@/i18n/config';
 import { getDictionary } from '@/i18n/dictionaries';
 import { apiGet } from '@/lib/api';
 import { categoryName, t } from '@/lib/format';
@@ -35,7 +35,6 @@ export default async function HomePage({ params }) {
     ? [
         { value: books.total, label: dict.home.statsBooks },
         { value: sermons.total, label: dict.home.statsSermons },
-        { value: locales.length, label: dict.home.statsLanguages },
       ]
     : null;
 
@@ -66,6 +65,21 @@ export default async function HomePage({ params }) {
             </ul>
           )}
           <p className="banner-credit">{dict.home.photoCredit}</p>
+        </div>
+      </section>
+
+      {/* Short preview of the About page; its text comes from "about" in the dictionaries */}
+      <section className="container section" aria-labelledby="about-title">
+        <div className="about-teaser" data-reveal>
+          <div className="about-teaser-photo" aria-hidden="true" />
+          <div className="about-teaser-text">
+            <h2 id="about-title">{dict.about.title}</h2>
+            <p>{dict.about.intro}</p>
+            <Link className="btn btn-primary" href={`/${locale}/about`}>
+              {dict.home.aboutMore}
+              <Icon name="arrowRight" size={18} />
+            </Link>
+          </div>
         </div>
       </section>
 

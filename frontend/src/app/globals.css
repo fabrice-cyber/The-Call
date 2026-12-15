@@ -784,12 +784,39 @@ main:focus {
   margin-bottom: 1.25rem;
 }
 
+/* Home page: short "About us" preview, photo beside text (stacked on phones) */
+.about-teaser {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+  overflow: hidden;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.about-teaser-photo {
+  min-height: 240px;
+  background: url('/images/history/early-believers.webp') center 35% / cover;
+}
+
+.about-teaser-text {
+  align-self: center;
+  padding: clamp(1.5rem, 4vw, 2.5rem);
+}
+
+.about-teaser-text p {
+  margin: 1rem 0 1.5rem;
+}
+
 /* Short gold line under section titles */
-.section-head h2 {
+.section-head h2,
+.about-teaser-text h2 {
   margin: 0;
 }
 
-.section-head h2::after {
+.section-head h2::after,
+.about-teaser-text h2::after {
   content: '';
   display: block;
   width: 44px;
