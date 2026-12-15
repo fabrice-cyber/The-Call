@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { site } from '@/lib/site';
+import Icon from './Icon';
 
 export default function Footer({ locale, dict }) {
   const year = new Date().getFullYear();
@@ -28,9 +29,19 @@ export default function Footer({ locale, dict }) {
           </div>
           <div>
             <h2>{dict.nav.contact}</h2>
-            <ul>
-              <li><a href={`tel:${site.phone.replace(/\s/g, '')}`}>{site.phone}</a></li>
-              <li><a href={`mailto:${site.email}`}>{site.email}</a></li>
+            <ul className="footer-contact">
+              <li>
+                <a href={`tel:${site.phone.replace(/\s/g, '')}`}>
+                  <Icon name="phone" size={16} />
+                  {site.phone}
+                </a>
+              </li>
+              <li>
+                <a href={`mailto:${site.email}`}>
+                  <Icon name="mail" size={16} />
+                  {site.email}
+                </a>
+              </li>
             </ul>
           </div>
         </div>

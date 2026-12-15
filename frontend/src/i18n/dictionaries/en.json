@@ -30,7 +30,14 @@
     "pageOf": "Page {page} of {pages}",
     "results": "{count} result(s)",
     "viewAll": "View all",
-    "loadError": "Content could not be loaded right now. Please try again later."
+    "loadError": "Content could not be loaded right now. Please try again later.",
+    "backToTop": "Back to top",
+    "share": "Share",
+    "copy": "Copy",
+    "copied": "Copied!",
+    "linkCopied": "Link copied!",
+    "clearFilters": "Clear filters",
+    "updating": "Updating results…"
   },
   "home": {
     "heroTitle": "Welcome to our church",
@@ -43,7 +50,10 @@
     "itemsCount": "{count} item(s)",
     "verse": "Thy word is a lamp unto my feet, and a light unto my path.",
     "verseRef": "Psalm 119:105 (KJV)",
-    "photoCredit": "Photo: delegates and visitors to the General Conference Session, Milwaukee, Wisconsin, 1926."
+    "photoCredit": "Photo: delegates and visitors to the General Conference Session, Milwaukee, Wisconsin, 1926.",
+    "statsBooks": "Books",
+    "statsSermons": "Sermons",
+    "statsLanguages": "Languages"
   },
   "about": {
     "title": "About us",
@@ -120,7 +130,17 @@
     "back": "Back to sermons",
     "allCategories": "All categories",
     "allLanguages": "All languages",
-    "audioUnsupported": "Your browser does not support the audio player."
+    "audioUnsupported": "Your browser does not support the audio player.",
+    "play": "Play",
+    "pause": "Pause",
+    "playVideo": "Play video",
+    "rewind": "Back 15 seconds",
+    "forward": "Forward 15 seconds",
+    "speed": "Playback speed",
+    "mute": "Mute",
+    "unmute": "Unmute",
+    "seek": "Position in the sermon",
+    "resume": "Resume from {time}"
   },
   "contact": {
     "title": "Contact us",

@@ -8,10 +8,10 @@ export const site = {
   },
   taglineRef: { rw: 'Ibyahishuwe 12:17', en: 'Revelation 12:17' },
   address: { rw: 'Kigali, Rwanda', en: 'Kigali, Rwanda' },
-  phone: '+250 700 000 000',
-  email: 'info@example.org',
+  phone: '+250 789 709 263',
+  email: 'ishimwefabrice301@gmail.com',
   // WhatsApp number in international format without "+" or spaces, e.g. 250788000000
-  whatsapp: '',
+  whatsapp: '250789709263',
   serviceTimes: {
     rw: ["Ku wa Gatandatu (Isabato): 9:00 – 12:00", "Ku wa Gatatu (amateraniro y'amasengesho): 18:00"],
     en: ['Saturday (Sabbath): 9:00 – 12:00', 'Wednesday prayer meeting: 18:00'],

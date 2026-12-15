@@ -1,10 +1,14 @@
 import '../globals.css';
+import { Suspense } from 'react';
 import { notFound } from 'next/navigation';
 import { isLocale, locales } from '@/i18n/config';
 import { getDictionary } from '@/i18n/dictionaries';
 import { site } from '@/lib/site';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
+import NavProgress from '@/components/NavProgress';
+import BackToTop from '@/components/BackToTop';
+import RevealOnScroll from '@/components/RevealOnScroll';
 
 export function generateStaticParams() {
   return locales.map((locale) => ({ locale }));
@@ -37,9 +41,15 @@ export default async function LocaleLayout({ children, params }) {
     <html lang={locale}>
       <body>
         <a href="#main" className="skip-link">{dict.nav.skip}</a>
+        {/* Reads the address bar, so it waits for the page instead of holding it up */}
+        <Suspense fallback={null}>
+          <NavProgress />
+        </Suspense>
         <Header locale={locale} dict={dict} />
         <main id="main" tabIndex={-1}>{children}</main>
         <Footer locale={locale} dict={dict} />
+        <BackToTop label={dict.common.backToTop} />
+        <RevealOnScroll />
       </body>
     </html>
   );

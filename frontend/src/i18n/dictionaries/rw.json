@@ -30,7 +30,14 @@
     "pageOf": "Paji {page} kuri {pages}",
     "results": "Ibyabonetse: {count}",
     "viewAll": "Reba byose",
-    "loadError": "Ntibishobotse kuzana ibikubiyemo ubu. Ongera ugerageze nyuma."
+    "loadError": "Ntibishobotse kuzana ibikubiyemo ubu. Ongera ugerageze nyuma.",
+    "backToTop": "Subira hejuru",
+    "share": "Sangiza",
+    "copy": "Andukura",
+    "copied": "Byandukuwe!",
+    "linkCopied": "Ihuza ryandukuwe!",
+    "clearFilters": "Siba ibyo wahisemo",
+    "updating": "Ibyabonetse birimo kuvugururwa…"
   },
   "home": {
     "heroTitle": "Murakaza neza mu itorero ryacu",
@@ -43,7 +50,10 @@
     "itemsCount": "Ibintu {count}",
     "verse": "Ijambo ryawe ni itabaza ry'ibirenge byanjye, kandi ni umucyo umurikira inzira yanjye.",
     "verseRef": "Zaburi 119:105",
-    "photoCredit": "Ifoto: intumwa n'abashyitsi bitabiriye Inama Nkuru (General Conference) i Milwaukee, Wisconsin, mu 1926."
+    "photoCredit": "Ifoto: intumwa n'abashyitsi bitabiriye Inama Nkuru (General Conference) i Milwaukee, Wisconsin, mu 1926.",
+    "statsBooks": "Ibitabo",
+    "statsSermons": "Ibibwirizwa",
+    "statsLanguages": "Indimi"
   },
   "about": {
     "title": "Abo turi bo",
@@ -120,7 +130,17 @@
     "back": "Subira ku bibwirizwa",
     "allCategories": "Ibyiciro byose",
     "allLanguages": "Indimi zose",
-    "audioUnsupported": "Mushakisha yawe ntishobora gucuranga amajwi."
+    "audioUnsupported": "Mushakisha yawe ntishobora gucuranga amajwi.",
+    "play": "Umva",
+    "pause": "Hagarika",
+    "playVideo": "Reba videwo",
+    "rewind": "Subira inyuma amasegonda 15",
+    "forward": "Jya imbere amasegonda 15",
+    "speed": "Umuvuduko",
+    "mute": "Zimya ijwi",
+    "unmute": "Fungura ijwi",
+    "seek": "Aho ikibwirizwa kigeze",
+    "resume": "Komereza kuri {time}"
   },
   "contact": {
     "title": "Twandikire",

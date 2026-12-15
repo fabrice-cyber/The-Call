@@ -1,14 +1,24 @@
 import Link from 'next/link';
-import { alternates } from '@/i18n/config';
+import { alternates, locales } from '@/i18n/config';
 import { getDictionary } from '@/i18n/dictionaries';
 import { apiGet } from '@/lib/api';
 import { categoryName, t } from '@/lib/format';
 import BookCard from '@/components/BookCard';
 import SermonCard from '@/components/SermonCard';
+import Icon from '@/components/Icon';
 
 export async function generateMetadata({ params }) {
   const { locale } = await params;
   return { alternates: alternates(locale, '') };
+}
+
+// Number that counts up when the page opens (CSS only; the real number is in the HTML)
+function CountUp({ value }) {
+  return (
+    <span className="stat-value count-up" style={{ '--to': value }}>
+      <span className="visually-hidden">{value}</span>
+    </span>
+  );
 }
 
 export default async function HomePage({ params }) {
@@ -21,6 +31,14 @@ export default async function HomePage({ params }) {
     apiGet('/api/sermons?limit=3'),
   ]);
 
+  const stats = books && sermons
+    ? [
+        { value: books.total, label: dict.home.statsBooks },
+        { value: sermons.total, label: dict.home.statsSermons },
+        { value: locales.length, label: dict.home.statsLanguages },
+      ]
+    : null;
+
   return (
     <>
       <section className="hero hero-photo" aria-label={dict.home.heroTitle}>
@@ -28,9 +46,25 @@ export default async function HomePage({ params }) {
           <h1>{dict.home.heroTitle}</h1>
           <p className="lead">{dict.home.heroText}</p>
           <div className="hero-actions">
-            <Link className="btn btn-gold" href={`/${locale}/library`}>{dict.home.browseLibrary}</Link>
-            <Link className="btn btn-light" href={`/${locale}/sermons`}>{dict.home.listenSermons}</Link>
+            <Link className="btn btn-gold" href={`/${locale}/library`}>
+              <Icon name="bookOpen" size={18} />
+              {dict.home.browseLibrary}
+            </Link>
+            <Link className="btn btn-light" href={`/${locale}/sermons`}>
+              <Icon name="headphones" size={18} />
+              {dict.home.listenSermons}
+            </Link>
           </div>
+          {stats && (
+            <ul className="hero-stats">
+              {stats.map((s) => (
+                <li key={s.label}>
+                  <CountUp value={s.value} />
+                  <span className="stat-label">{s.label}</span>
+                </li>
+              ))}
+            </ul>
+          )}
           <p className="banner-credit">{dict.home.photoCredit}</p>
         </div>
       </section>
@@ -43,13 +77,24 @@ export default async function HomePage({ params }) {
 
       {categories?.length > 0 && (
         <section className="container section" aria-labelledby="categories-title">
-          <h2 id="categories-title">{dict.home.categoriesTitle}</h2>
+          <div className="section-head" data-reveal>
+            <h2 id="categories-title">{dict.home.categoriesTitle}</h2>
+            <Link className="link-arrow" href={`/${locale}/library`}>
+              {dict.common.viewAll} <Icon name="arrowRight" size={18} />
+            </Link>
+          </div>
           <ul className="category-grid">
             {categories.map((c) => (
-              <li key={c.id}>
+              <li key={c.id} data-reveal>
                 <Link className="category-card" href={`/${locale}/library?category=${c.slug}`}>
-                  <span className="category-name">{categoryName(c, locale)}</span>
-                  <span className="muted">{t(dict.home.itemsCount, { count: c._count.books })}</span>
+                  <span className="category-icon" aria-hidden="true">
+                    <Icon name={c.dateMode === 'NONE' ? 'book' : 'calendar'} size={22} />
+                  </span>
+                  <span className="category-text">
+                    <span className="category-name">{categoryName(c, locale)}</span>
+                    <span className="category-count">{t(dict.home.itemsCount, { count: c._count.books })}</span>
+                  </span>
+                  <Icon name="arrowRight" size={20} className="category-arrow" />
                 </Link>
               </li>
             ))}
@@ -59,13 +104,15 @@ export default async function HomePage({ params }) {
 
       {books?.items?.length > 0 && (
         <section className="container section" aria-labelledby="books-title">
-          <div className="section-head">
+          <div className="section-head" data-reveal>
             <h2 id="books-title">{dict.home.latestBooks}</h2>
-            <Link href={`/${locale}/library`}>{dict.common.viewAll} →</Link>
+            <Link className="link-arrow" href={`/${locale}/library`}>
+              {dict.common.viewAll} <Icon name="arrowRight" size={18} />
+            </Link>
           </div>
           <ul className="grid grid-books">
             {books.items.map((book) => (
-              <li key={book.id}><BookCard book={book} locale={locale} dict={dict} /></li>
+              <li key={book.id} data-reveal><BookCard book={book} locale={locale} dict={dict} /></li>
             ))}
           </ul>
         </section>
@@ -73,20 +120,22 @@ export default async function HomePage({ params }) {
 
       {sermons?.items?.length > 0 && (
         <section className="container section" aria-labelledby="sermons-title">
-          <div className="section-head">
+          <div className="section-head" data-reveal>
             <h2 id="sermons-title">{dict.home.latestSermons}</h2>
-            <Link href={`/${locale}/sermons`}>{dict.common.viewAll} →</Link>
+            <Link className="link-arrow" href={`/${locale}/sermons`}>
+              {dict.common.viewAll} <Icon name="arrowRight" size={18} />
+            </Link>
           </div>
           <ul className="grid grid-sermons">
             {sermons.items.map((sermon) => (
-              <li key={sermon.id}><SermonCard sermon={sermon} locale={locale} dict={dict} /></li>
+              <li key={sermon.id} data-reveal><SermonCard sermon={sermon} locale={locale} dict={dict} /></li>
             ))}
           </ul>
         </section>
       )}
 
       <section className="container section">
-        <blockquote className="verse">
+        <blockquote className="verse" data-reveal>
           <p style={{ margin: 0 }}>“{dict.home.verse}”</p>
           <cite>{dict.home.verseRef}</cite>
         </blockquote>

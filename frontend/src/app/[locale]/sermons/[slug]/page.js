@@ -4,6 +4,10 @@ import { alternates } from '@/i18n/config';
 import { getDictionary } from '@/i18n/dictionaries';
 import { apiGet } from '@/lib/api';
 import { categoryName, formatDate } from '@/lib/format';
+import AudioPlayer from '@/components/AudioPlayer';
+import Icon from '@/components/Icon';
+import ShareButton from '@/components/ShareButton';
+import YouTubePlayer from '@/components/YouTubePlayer';
 
 const getSermon = (slug) => apiGet(`/api/sermons/${encodeURIComponent(slug)}`, { revalidate: 0 });
 
@@ -27,54 +31,82 @@ export default async function SermonPage({ params }) {
   if (!sermon) notFound();
 
   const sermonLang = sermon.language === 'RW' ? 'rw' : 'en';
+  const { sermons: s } = dict;
 
   return (
     <div className="container section">
       <nav className="breadcrumb" aria-label={dict.nav.sermons}>
-        <Link href={`/${locale}/sermons`}>← {dict.sermons.back}</Link>
+        <Link className="back-link" href={`/${locale}/sermons`}>
+          <Icon name="arrowLeft" size={18} />
+          {s.back}
+        </Link>
       </nav>
 
-      <article style={{ maxWidth: 860 }}>
+      <article className="sermon-detail">
         {sermon.category && <p className="eyebrow">{categoryName(sermon.category, locale)}</p>}
         <h1 lang={sermonLang}>{sermon.title}</h1>
         <p className="meta" style={{ marginBottom: '1.25rem' }}>
           <span className="badge">{dict.languages[sermon.language]}</span>
-          {sermon.speaker && <span>{dict.sermons.speaker}: {sermon.speaker}</span>}
+          {sermon.speaker && (
+            <span className="meta-item">
+              <Icon name="user" size={15} />
+              {s.speaker}: {sermon.speaker}
+            </span>
+          )}
           {sermon.preachedAt && (
-            <time dateTime={sermon.preachedAt.slice(0, 10)}>{formatDate(sermon.preachedAt, locale)}</time>
+            <span className="meta-item">
+              <Icon name="calendar" size={15} />
+              <time dateTime={sermon.preachedAt.slice(0, 10)}>{formatDate(sermon.preachedAt, locale)}</time>
+            </span>
           )}
         </p>
 
         {sermon.youtubeId && (
-          // youtube-nocookie: YouTube's privacy-friendly embed
-          <iframe
-            className="media-frame"
-            src={`https://www.youtube-nocookie.com/embed/${sermon.youtubeId}`}
+          <YouTubePlayer
+            id={sermon.youtubeId}
             title={sermon.title}
-            loading="lazy"
-            allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-            allowFullScreen
-            referrerPolicy="strict-origin-when-cross-origin"
+            thumbnail={sermon.thumbnailUrl}
+            watchUrl={sermon.youtubeUrl}
+            playLabel={s.playVideo}
           />
         )}
 
         {sermon.audioUrl && (
-          <div className="panel" style={{ marginTop: '1rem' }}>
-            <audio controls preload="metadata" src={sermon.audioUrl}>
-              {dict.sermons.audioUnsupported}
-            </audio>
-          </div>
+          <AudioPlayer
+            src={sermon.audioUrl}
+            title={sermon.title}
+            artist={sermon.speaker}
+            artwork={sermon.thumbnailUrl}
+            storageKey={`sermonPosition:${sermon.slug}`}
+            labels={{
+              play: s.play,
+              pause: s.pause,
+              rewind: s.rewind,
+              forward: s.forward,
+              speed: s.speed,
+              mute: s.mute,
+              unmute: s.unmute,
+              seek: s.seek,
+              resume: s.resume,
+              unsupported: s.audioUnsupported,
+            }}
+          />
         )}
 
         <div className="actions">
           {sermon.youtubeUrl && (
             <a className="btn btn-outline" href={sermon.youtubeUrl} target="_blank" rel="noopener noreferrer">
-              {dict.sermons.watchOnYoutube}
+              <Icon name="external" size={18} />
+              {s.watchOnYoutube}
             </a>
           )}
           {sermon.audioUrl && (
-            <a className="btn btn-primary" href={sermon.audioUrl} download>{dict.sermons.downloadAudio}</a>
+            <a className="btn btn-primary" href={sermon.audioUrl} download>
+              <Icon name="download" size={18} />
+              {s.downloadAudio}
+            </a>
           )}
+          <ShareButton title={sermon.title} labels={{ share: dict.common.share, copied: dict.common.linkCopied }} />
         </div>
 
         {sermon.description && (

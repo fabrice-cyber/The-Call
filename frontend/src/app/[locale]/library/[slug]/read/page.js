@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { getDictionary } from '@/i18n/dictionaries';
 import { apiGet } from '@/lib/api';
+import Icon from '@/components/Icon';
 
 export async function generateMetadata({ params }) {
   const { slug } = await params;
@@ -22,13 +23,21 @@ export default async function ReadPage({ params }) {
   return (
     <div className="reader">
       <div className="reader-bar">
-        <Link href={`/${locale}/library/${book.slug}`}>← {dict.book.backToBook}</Link>
+        {/* No prefetch: loading a book counts a view in the API (see BookCard) */}
+        <Link className="back-link" href={`/${locale}/library/${book.slug}`} prefetch={false}>
+          <Icon name="arrowLeft" size={18} />
+          {dict.book.backToBook}
+        </Link>
         <h1 lang={book.language === 'RW' ? 'rw' : 'en'}>{book.title}</h1>
         <div className="reader-bar-actions">
           <a className="btn btn-light btn-sm" href={book.fileUrl} target="_blank" rel="noopener">
+            <Icon name="external" size={16} />
             {dict.book.openNewTab}
           </a>
-          <a className="btn btn-gold btn-sm" href={downloadHref}>{dict.book.download}</a>
+          <a className="btn btn-gold btn-sm" href={downloadHref}>
+            <Icon name="download" size={16} />
+            {dict.book.download}
+          </a>
         </div>
       </div>
 

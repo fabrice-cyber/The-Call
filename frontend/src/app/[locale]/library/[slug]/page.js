@@ -4,6 +4,8 @@ import { alternates } from '@/i18n/config';
 import { getDictionary } from '@/i18n/dictionaries';
 import { apiGet } from '@/lib/api';
 import { bookPeriod, categoryName, formatSize } from '@/lib/format';
+import Icon from '@/components/Icon';
+import ShareButton from '@/components/ShareButton';
 
 const getBook = (slug) => apiGet(`/api/books/${encodeURIComponent(slug)}`, { revalidate: 0 });
 
@@ -45,11 +47,14 @@ export default async function BookPage({ params }) {
   return (
     <div className="container section">
       <nav className="breadcrumb" aria-label={dict.nav.library}>
-        <Link href={`/${locale}/library`}>← {dict.book.back}</Link>
+        <Link className="back-link" href={`/${locale}/library`}>
+          <Icon name="arrowLeft" size={18} />
+          {dict.book.back}
+        </Link>
       </nav>
 
       <article className="book-detail">
-        <div>
+        <div className="book-3d">
           {book.coverUrl ? (
             <img src={book.coverUrl} alt={book.title} className="book-cover" />
           ) : (
@@ -75,10 +80,16 @@ export default async function BookPage({ params }) {
           </dl>
 
           <div className="actions">
-            <Link className="btn btn-primary" href={`${href}/read`}>{dict.book.read}</Link>
+            {/* No prefetch: loading a book counts a view in the API (see BookCard) */}
+            <Link className="btn btn-primary" href={`${href}/read`} prefetch={false}>
+              <Icon name="bookOpen" size={18} />
+              {dict.book.read}
+            </Link>
             <a className="btn btn-outline" href={`/api/books/${book.slug}/download`}>
+              <Icon name="download" size={18} />
               {dict.book.downloadPdf} ({formatSize(book.fileSize)})
             </a>
+            <ShareButton title={book.title} labels={{ share: dict.common.share, copied: dict.common.linkCopied }} />
           </div>
 
           {book.description && (
