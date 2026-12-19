@@ -57,8 +57,25 @@ const hasClockTime = (d) => d.getUTCHours() !== 0 || d.getUTCMinutes() !== 0;
 const sameDay = (a, b) => a.toISOString().slice(0, 10) === b.toISOString().slice(0, 10);
 const capitalize = (s) => s.charAt(0).toUpperCase() + s.slice(1);
 
+/** Day, month name and year of a date, always in "26 December 2026" order (Kinyarwanda Intl puts the year first) */
+function dateParts(d, loc) {
+  const parts = new Intl.DateTimeFormat(loc, { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' })
+    .formatToParts(d);
+  const get = (type) => parts.find((p) => p.type === type)?.value ?? '';
+  return { day: get('day'), month: get('month'), year: get('year') };
+}
+
+/** "8 – 10 January 2027", "30 January – 2 February 2027" or "30 December 2026 – 2 January 2027" */
+function dateRange(start, end, loc) {
+  const a = dateParts(start, loc);
+  const b = dateParts(end, loc);
+  if (a.year !== b.year) return `${a.day} ${a.month} ${a.year} – ${b.day} ${b.month} ${b.year}`;
+  if (a.month !== b.month) return `${a.day} ${a.month} – ${b.day} ${b.month} ${b.year}`;
+  return `${a.day} – ${b.day} ${b.month} ${b.year}`;
+}
+
 /**
- * { date: 'Friday, 25 December 2026', time: '10:00–12:00' }
+ * { date: 'Friday, 25 December 2026', time: '10:00 – 12:00' }
  * or, for several days, { date: '25 – 27 December 2026', time: '10:00' }. time is '' when none was given.
  */
 export function eventWhen(event, locale) {
@@ -66,15 +83,15 @@ export function eventWhen(event, locale) {
   const end = event.endsAt ? new Date(event.endsAt) : null;
   const loc = eventLocale(locale);
   try {
-    const dayFmt = new Intl.DateTimeFormat(loc, { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
     const timeFmt = new Intl.DateTimeFormat(loc, { hour: '2-digit', minute: '2-digit', hourCycle: 'h23', timeZone: 'UTC' });
     if (end && !sameDay(start, end)) {
-      return { date: dayFmt.formatRange(start, end), time: hasClockTime(start) ? timeFmt.format(start) : '' };
+      return { date: dateRange(start, end, loc), time: hasClockTime(start) ? timeFmt.format(start) : '' };
     }
     const weekday = new Intl.DateTimeFormat(loc, { weekday: 'long', timeZone: 'UTC' }).format(start);
+    const { day, month, year } = dateParts(start, loc);
     let time = '';
-    if (hasClockTime(start)) time = end && hasClockTime(end) ? timeFmt.formatRange(start, end) : timeFmt.format(start);
-    return { date: `${capitalize(weekday)}, ${dayFmt.format(start)}`, time };
+    if (hasClockTime(start)) time = end && hasClockTime(end) ? `${timeFmt.format(start)} – ${timeFmt.format(end)}` : timeFmt.format(start);
+    return { date: `${capitalize(weekday)}, ${day} ${month} ${year}`, time };
   } catch {
     return { date: start.toISOString().slice(0, 10), time: '' };
   }
