@@ -7,6 +7,7 @@
     "about": "About us",
     "library": "Library",
     "sermons": "Sermons",
+    "events": "Events",
     "contact": "Contact",
     "menu": "Menu",
     "skip": "Skip to main content",
@@ -40,13 +41,15 @@
     "updating": "Updating results…"
   },
   "home": {
-    "heroTitle": "Welcome to our church",
+    "heroTitle": "Come unto me, all ye that labour and are heavy laden, and I will give you rest",
+    "heroVerseRef": "Matthew 11:28",
     "heroText": "Read online, download and listen to books and sermons that strengthen our faith, in Kinyarwanda and English.",
     "browseLibrary": "Open the library",
     "listenSermons": "Sermons",
     "categoriesTitle": "Library",
     "latestBooks": "Latest books",
     "latestSermons": "Latest sermons",
+    "upcomingEvents": "Upcoming events",
     "itemsCount": "{count} item(s)",
     "verse": "Thy word is a lamp unto my feet, and a light unto my path.",
     "verseRef": "Psalm 119:105 (KJV)",
@@ -144,6 +147,18 @@
     "seek": "Position in the sermon",
     "resume": "Resume from {time}"
   },
+  "events": {
+    "title": "Events",
+    "intro": "Conferences, camp meetings, evangelism campaigns and other gatherings. Come and join us.",
+    "upcoming": "Upcoming",
+    "past": "Past events",
+    "noUpcoming": "There are no upcoming events at the moment. Please check back soon.",
+    "noPast": "No past events yet.",
+    "when": "When",
+    "where": "Where",
+    "moreInfo": "More information",
+    "back": "Back to events"
+  },
   "contact": {
     "title": "Contact us",
     "intro": "We would be glad to hear from you and to pray with you.",
@@ -171,6 +186,7 @@
     "categories": "Categories",
     "books": "Books",
     "sermons": "Sermons",
+    "events": "Events",
     "logout": "Log out",
     "loginTitle": "Staff login",
     "loginText": "Only church staff can enter this area.",
@@ -246,6 +262,20 @@
     "youtubeHint": "Paste the full link, e.g. https://www.youtube.com/watch?v=…",
     "audioFile": "Audio file",
     "audioHint": "MP3, M4A, OGG or WAV.",
-    "thumbnail": "Image (optional)"
+    "thumbnail": "Image (optional)",
+    "newEvent": "Add an event",
+    "upcomingEvents": "Upcoming events",
+    "editEvent": "Edit event",
+    "eventDate": "Date",
+    "startTime": "Start time (optional)",
+    "endTime": "End time (optional)",
+    "endDateHint": "Leave empty for a one-day event.",
+    "location": "Place",
+    "link": "Link (optional)",
+    "linkHint": "Live stream, registration form or map. Starts with https://",
+    "eventImage": "Poster or photo (optional)",
+    "upcoming": "Upcoming",
+    "past": "Past",
+    "all": "All"
   }
 }

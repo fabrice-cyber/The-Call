@@ -14,6 +14,7 @@ const RULES = {
   file: { dir: 'books', mimes: ['application/pdf'], exts: ['.pdf'] },
   cover: { dir: 'covers', ...IMAGE },
   thumbnail: { dir: 'thumbnails', ...IMAGE },
+  image: { dir: 'events', ...IMAGE },
   audio: {
     dir: 'audio',
     mimes: ['audio/mpeg', 'audio/mp3', 'audio/mp4', 'audio/x-m4a', 'audio/aac', 'audio/ogg', 'audio/wav', 'audio/x-wav', 'audio/webm'],
@@ -60,3 +61,5 @@ export const sermonUpload = upload.fields([
   { name: 'audio', maxCount: 1 },
   { name: 'thumbnail', maxCount: 1 },
 ]);
+
+export const eventUpload = upload.fields([{ name: 'image', maxCount: 1 }]);

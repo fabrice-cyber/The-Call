@@ -5,6 +5,7 @@ import { apiGet } from '@/lib/api';
 import { categoryName, t } from '@/lib/format';
 import BookCard from '@/components/BookCard';
 import SermonCard from '@/components/SermonCard';
+import EventCard from '@/components/EventCard';
 import Icon from '@/components/Icon';
 
 export async function generateMetadata({ params }) {
@@ -25,10 +26,11 @@ export default async function HomePage({ params }) {
   const { locale } = await params;
   const dict = getDictionary(locale);
 
-  const [categories, books, sermons] = await Promise.all([
+  const [categories, books, sermons, events] = await Promise.all([
     apiGet('/api/categories?type=BOOK'),
     apiGet('/api/books?limit=4'),
     apiGet('/api/sermons?limit=3'),
+    apiGet('/api/events?when=upcoming&limit=3', { revalidate: 30 }),
   ]);
 
   const stats = books && sermons
@@ -43,6 +45,7 @@ export default async function HomePage({ params }) {
       <section className="hero hero-photo" aria-label={dict.home.heroTitle}>
         <div className="container hero-inner">
           <h1>{dict.home.heroTitle}</h1>
+          <p className="hero-verse-ref">{dict.home.heroVerseRef}</p>
           <p className="lead">{dict.home.heroText}</p>
           <div className="hero-actions">
             <Link className="btn btn-gold" href={`/${locale}/library`}>
@@ -82,6 +85,23 @@ export default async function HomePage({ params }) {
           </div>
         </div>
       </section>
+
+      {/* Only shown when something is planned */}
+      {events?.items?.length > 0 && (
+        <section className="container section" aria-labelledby="events-title">
+          <div className="section-head" data-reveal>
+            <h2 id="events-title">{dict.home.upcomingEvents}</h2>
+            <Link className="link-arrow" href={`/${locale}/events`}>
+              {dict.common.viewAll} <Icon name="arrowRight" size={18} />
+            </Link>
+          </div>
+          <ul className="grid grid-events">
+            {events.items.map((event) => (
+              <li key={event.id} data-reveal><EventCard event={event} locale={locale} /></li>
+            ))}
+          </ul>
+        </section>
+      )}
 
       {!categories && (
         <div className="container section">

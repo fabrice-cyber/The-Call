@@ -616,6 +616,13 @@ main:focus {
   color: #fff;
 }
 
+.hero-verse-ref {
+  margin-top: -0.5rem;
+  color: var(--gold-light);
+  font-style: italic;
+  letter-spacing: 0.02em;
+}
+
 .hero .lead {
   color: #dbe4ef;
 }

@@ -49,3 +49,51 @@ export function param(value) {
   if (Array.isArray(value)) return value[0] ?? '';
   return value ?? '';
 }
+
+// Event times are the church's clock time stored as UTC (see the Event model in the API),
+// so they are always shown in UTC: "10:00" typed in the admin shows as "10:00" here.
+const eventLocale = (locale) => (locale === 'rw' ? 'rw-RW' : 'en-GB');
+const hasClockTime = (d) => d.getUTCHours() !== 0 || d.getUTCMinutes() !== 0;
+const sameDay = (a, b) => a.toISOString().slice(0, 10) === b.toISOString().slice(0, 10);
+const capitalize = (s) => s.charAt(0).toUpperCase() + s.slice(1);
+
+/**
+ * { date: 'Friday, 25 December 2026', time: '10:00–12:00' }
+ * or, for several days, { date: '25 – 27 December 2026', time: '10:00' }. time is '' when none was given.
+ */
+export function eventWhen(event, locale) {
+  const start = new Date(event.startsAt);
+  const end = event.endsAt ? new Date(event.endsAt) : null;
+  const loc = eventLocale(locale);
+  try {
+    const dayFmt = new Intl.DateTimeFormat(loc, { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+    const timeFmt = new Intl.DateTimeFormat(loc, { hour: '2-digit', minute: '2-digit', hourCycle: 'h23', timeZone: 'UTC' });
+    if (end && !sameDay(start, end)) {
+      return { date: dayFmt.formatRange(start, end), time: hasClockTime(start) ? timeFmt.format(start) : '' };
+    }
+    const weekday = new Intl.DateTimeFormat(loc, { weekday: 'long', timeZone: 'UTC' }).format(start);
+    let time = '';
+    if (hasClockTime(start)) time = end && hasClockTime(end) ? timeFmt.formatRange(start, end) : timeFmt.format(start);
+    return { date: `${capitalize(weekday)}, ${dayFmt.format(start)}`, time };
+  } catch {
+    return { date: start.toISOString().slice(0, 10), time: '' };
+  }
+}
+
+/** Day and short month for the calendar badge on event cards: { day: '25', month: 'Dec' } */
+export function eventBadge(event, locale) {
+  const start = new Date(event.startsAt);
+  let month;
+  try {
+    month = new Intl.DateTimeFormat(eventLocale(locale), { month: 'short', timeZone: 'UTC' }).format(start);
+  } catch {
+    month = start.toISOString().slice(5, 7);
+  }
+  return { day: String(start.getUTCDate()), month: capitalize(month.replace(/\.$/, '')) };
+}
+
+/** Value for a <time dateTime> attribute: "2026-12-25T10:00" (a local time, no zone) or "2026-12-25" */
+export function eventDateTime(value) {
+  const d = new Date(value);
+  return hasClockTime(d) ? d.toISOString().slice(0, 16) : d.toISOString().slice(0, 10);
+}

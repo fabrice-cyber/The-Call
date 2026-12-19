@@ -8,6 +8,7 @@ import authRoutes from './routes/auth.js';
 import categoryRoutes from './routes/categories.js';
 import bookRoutes from './routes/books.js';
 import sermonRoutes from './routes/sermons.js';
+import eventRoutes from './routes/events.js';
 
 if (!process.env.JWT_SECRET) {
   console.error('JWT_SECRET is missing. Copy .env.example to .env and fill it in.');
@@ -38,6 +39,7 @@ app.use('/api/auth', authRoutes);
 app.use('/api/categories', categoryRoutes);
 app.use('/api/books', bookRoutes);
 app.use('/api/sermons', sermonRoutes);
+app.use('/api/events', eventRoutes);
 
 app.use((req, res) => res.status(404).json({ error: 'Not found' }));
 

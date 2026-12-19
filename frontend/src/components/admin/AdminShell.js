@@ -117,6 +117,7 @@ export default function AdminShell({ locale, dict, children }) {
     { href: `${base}/categories`, label: dict.categories },
     { href: `${base}/books`, label: dict.books },
     { href: `${base}/sermons`, label: dict.sermons },
+    { href: `${base}/events`, label: dict.events },
   ];
 
   return (

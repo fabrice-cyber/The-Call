@@ -113,3 +113,23 @@ model Sermon {
 
   @@index([type, language])
 }
+
+/// Church events (conferences, camp meetings, evangelism campaigns…).
+/// Times are the church's local clock time, stored as if they were UTC and shown in UTC,
+/// so "10:00" typed in the admin is exactly "10:00" on the website. 00:00 means "no time given".
+model Event {
+  id          Int       @id @default(autoincrement())
+  slug        String    @unique
+  title       String
+  description String?   @db.Text
+  location    String?
+  startsAt    DateTime
+  endsAt      DateTime?
+  link        String?
+  imagePath   String?
+  published   Boolean   @default(true)
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+
+  @@index([startsAt])
+}

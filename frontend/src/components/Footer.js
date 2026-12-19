@@ -23,6 +23,7 @@ export default function Footer({ locale, dict }) {
             <ul>
               <li><Link href={`/${locale}/library`}>{dict.nav.library}</Link></li>
               <li><Link href={`/${locale}/sermons`}>{dict.nav.sermons}</Link></li>
+              <li><Link href={`/${locale}/events`}>{dict.nav.events}</Link></li>
               <li><Link href={`/${locale}/about`}>{dict.nav.about}</Link></li>
               <li><Link href={`/${locale}/contact`}>{dict.nav.contact}</Link></li>
             </ul>

@@ -7,6 +7,7 @@
     "about": "Abo turi bo",
     "library": "Isomero",
     "sermons": "Ibibwirizwa",
+    "events": "Ibikorwa",
     "contact": "Twandikire",
     "menu": "Ibikubiyemo",
     "skip": "Jya ku bikubiye muri paji",
@@ -40,13 +41,15 @@
     "updating": "Ibyabonetse birimo kuvugururwa…"
   },
   "home": {
-    "heroTitle": "Murakaza neza mu itorero ryacu",
+    "heroTitle": "Mwese abarushye n'abaremerewe, nimuze munsange ndabaruhura",
+    "heroVerseRef": "Matayo 11:28",
     "heroText": "Soma kuri interineti, umanure kandi wumve ibitabo n'ibibwirizwa bikomeza kwizera kwacu, mu Kinyarwanda no mu Cyongereza.",
     "browseLibrary": "Fungura isomero",
     "listenSermons": "Ibibwirizwa",
     "categoriesTitle": "Isomero",
     "latestBooks": "Ibitabo bishya",
     "latestSermons": "Ibibwirizwa bishya",
+    "upcomingEvents": "Ibikorwa biteganyijwe",
     "itemsCount": "Ibintu {count}",
     "verse": "Ijambo ryawe ni itabaza ry'ibirenge byanjye, kandi ni umucyo umurikira inzira yanjye.",
     "verseRef": "Zaburi 119:105",
@@ -144,6 +147,18 @@
     "seek": "Aho ikibwirizwa kigeze",
     "resume": "Komereza kuri {time}"
   },
+  "events": {
+    "title": "Ibikorwa",
+    "intro": "Amakoraniro, ingando, ibiterane by'ivugabutumwa n'andi materaniro. Muze twifatanye.",
+    "upcoming": "Ibiteganyijwe",
+    "past": "Ibyabaye",
+    "noUpcoming": "Nta bikorwa biteganyijwe muri iki gihe. Muzagaruke vuba.",
+    "noPast": "Nta bikorwa byabaye biraboneka.",
+    "when": "Igihe",
+    "where": "Aho bizabera",
+    "moreInfo": "Amakuru arambuye",
+    "back": "Subira ku bikorwa"
+  },
   "contact": {
     "title": "Twandikire",
     "intro": "Twishimiye kukumva no gusengera hamwe nawe.",
@@ -171,6 +186,7 @@
     "categories": "Ibyiciro",
     "books": "Ibitabo",
     "sermons": "Ibibwirizwa",
+    "events": "Ibikorwa",
     "logout": "Sohoka",
     "loginTitle": "Kwinjira kw'abakozi",
     "loginText": "Abakozi b'itorero gusa ni bo binjira hano.",
@@ -246,6 +262,20 @@
     "youtubeHint": "Shyiramo link yose, urugero https://www.youtube.com/watch?v=…",
     "audioFile": "Dosiye y'amajwi",
     "audioHint": "MP3, M4A, OGG cyangwa WAV.",
-    "thumbnail": "Ifoto (si ngombwa)"
+    "thumbnail": "Ifoto (si ngombwa)",
+    "newEvent": "Ongeraho igikorwa",
+    "upcomingEvents": "Ibikorwa biteganyijwe",
+    "editEvent": "Hindura igikorwa",
+    "eventDate": "Itariki",
+    "startTime": "Isaha bitangira (si ngombwa)",
+    "endTime": "Isaha birangira (si ngombwa)",
+    "endDateHint": "Bireke ubusa niba ari umunsi umwe.",
+    "location": "Aho bizabera",
+    "link": "Ihuza (si ngombwa)",
+    "linkHint": "Live stream, ifishi yo kwiyandikisha cyangwa ikarita. Ritangirwa na https://",
+    "eventImage": "Icyapa cyangwa ifoto (si ngombwa)",
+    "upcoming": "Ibiteganyijwe",
+    "past": "Ibyabaye",
+    "all": "Byose"
   }
 }
